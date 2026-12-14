@@ -14154,5 +14154,19 @@
     "."
   ],
   "21b356f469c39669": "Non lu",
-  "32f0cde520fa2f89": "Ouvrir l’automatisation"
+  "32f0cde520fa2f89": "Ouvrir l’automatisation",
+  "644d95a026387f6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Chat de groupe lu",
+        "declined": "Lecture d’un chat de groupe refusée",
+        "failed": "Impossible de lire le chat de groupe",
+        "inProgress": "Lecture d’un chat de groupe",
+        "other": "Lecture d’un chat de groupe",
+        "stopped": "Lecture d’un chat de groupe arrêtée"
+      }
+    ]
+  ]
 }

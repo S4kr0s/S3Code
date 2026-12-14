@@ -14101,5 +14101,19 @@
   "a244ed9424fae977": "Restablecer acciones al deslizar",
   "2e7e31ce49484ffa": ["Abre el hilo. Desliza a la izquierda para ver ", ["actions"], "."],
   "21b356f469c39669": "No leído",
-  "32f0cde520fa2f89": "Abrir automatización"
+  "32f0cde520fa2f89": "Abrir automatización",
+  "644d95a026387f6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Chat grupal leído",
+        "declined": "Se rechazó leer un chat grupal",
+        "failed": "No se pudo leer el chat grupal",
+        "inProgress": "Leyendo un chat grupal",
+        "other": "Leyendo un chat grupal",
+        "stopped": "Se detuvo la lectura de un chat grupal"
+      }
+    ]
+  ]
 }

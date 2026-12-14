@@ -10,6 +10,8 @@ import {
   timelineHasEphemeralPreviewUrls,
 } from "../ChatView.logic";
 import { MessagesTimeline } from "./MessagesTimeline";
+import { mergeVoiceTurns } from "../../voiceChat/transcriptEntries";
+import { useVoiceTranscript } from "../../voiceChat/voiceChatStore";
 
 /**
  * The timeline with the streamed text. ChatView reads the thread through its quiet
@@ -45,6 +47,7 @@ export function ThreadTimeline({
     },
     remembered,
   );
+  const voiceTurns = useVoiceTranscript(draftEntries ? null : activeThreadKey);
   const entries = draftEntries ?? serverEntries;
   const displayedEntries = resolveThreadSwitchTimeline({
     loading: entries.length === 0 && syncing,
@@ -60,6 +63,10 @@ export function ThreadTimeline({
     rememberReadyThreadTimeline({ threadKey: activeThreadKey, entries });
   }, [activeThreadKey, detailLoading, entries]);
   return (
-    <MessagesTimeline {...timelineProps} syncing={syncing} timelineEntries={displayedEntries} />
+    <MessagesTimeline
+      {...timelineProps}
+      syncing={syncing}
+      timelineEntries={mergeVoiceTurns(displayedEntries, voiceTurns)}
+    />
   );
 }

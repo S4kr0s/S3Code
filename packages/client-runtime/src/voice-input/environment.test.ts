@@ -18,6 +18,7 @@ import {
   finishOpenRouterSignIn,
   installEnvironmentSpeechModel,
   startSpeechSynthesis,
+  startVoiceChatSession,
   transcribeEnvironmentPcm,
 } from "./environment.ts";
 
@@ -196,6 +197,37 @@ describe("finishOpenRouterSignIn", () => {
       );
       expect(error._tag).toBe("OpenRouterSignInError");
       expect(error.message).toBe("OpenRouter didn’t accept this sign-in. Sign in again.");
+    }),
+  );
+});
+
+describe("startVoiceChatSession", () => {
+  it.effect("fails with the environment's voice chat error, Keychain candidates included", () =>
+    Effect.gen(function* () {
+      const candidates = [
+        { id: "aaaaaaaaaaaa", hint: "T3 Voice · login · …1111" },
+        { id: "bbbbbbbbbbbb", hint: "T3 Voice · login · …2222" },
+      ];
+      const error = yield* Effect.flip(
+        startVoiceChatSession(SPEECH_PREPARED, {
+          sdp: "v=0 offer",
+          thread: { title: "Fix login", context: "Agent status: idle" },
+        }).pipe(
+          Effect.provide(
+            RpcHttp.layerRemoteHttpClient(() =>
+              Promise.resolve(
+                Response.json(
+                  { _tag: "VoiceChatError", reason: "ambiguous-key", candidates },
+                  { status: 422 },
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(error._tag).toBe("VoiceChatError");
+      expect(error._tag === "VoiceChatError" && error.reason).toBe("ambiguous-key");
+      expect(error._tag === "VoiceChatError" && error.candidates).toEqual(candidates);
     }),
   );
 });

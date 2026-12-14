@@ -32,6 +32,15 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.serverRunStorageCleanup]: AuthSettingsWriteScope,
   // Restarts the server, as an update does.
   [WS_METHODS.serverReclaimDatabaseSpace]: AuthEnvironmentMaintainScope,
+  // Runs git and pnpm in the server's checkout, as a server update does.
+  [WS_METHODS.s3UpdateCheck]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.s3UpdateRun]: AuthEnvironmentMaintainScope,
+  [WS_METHODS.groupChatCreate]: AuthOrchestrationOperateScope,
+  [WS_METHODS.groupChatUpdate]: AuthOrchestrationOperateScope,
+  [WS_METHODS.groupChatDelete]: AuthOrchestrationOperateScope,
+  [WS_METHODS.groupChatSend]: AuthOrchestrationOperateScope,
+  [WS_METHODS.groupChatAskAnyway]: AuthOrchestrationOperateScope,
+  [WS_METHODS.groupChatStop]: AuthOrchestrationOperateScope,
   [WS_METHODS.serverCheckOtlpEndpoint]: AuthSettingsWriteScope,
   [WS_METHODS.serverCheckSecretSource]: AuthSettingsWriteScope,
   // Listing models spends the stored API key, so only those who can choose a model may.

@@ -1,4 +1,6 @@
 import { ReadAloudSettingsSection } from "./ReadAloudSettingsSection";
+import { VoiceChatSettingsSection } from "./VoiceChatSettingsSection";
+import { desktopOverlayAvailable } from "~/voiceChat/desktopOverlay";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import {
@@ -2054,6 +2056,7 @@ export function VoiceSettingsPanel() {
         </AdvancedSettings>
       </SettingsSection>
       <ReadAloudSettingsSection />
+      <VoiceChatSettingsSection overlayAvailable={desktopOverlayAvailable()} />
     </SettingsPageContainer>
   );
 }

@@ -15196,5 +15196,19 @@
   "a244ed9424fae977": "Przywróć domyślne akcje przesunięcia",
   "2e7e31ce49484ffa": ["Otwiera wątek. Przesuń w lewo, aby zobaczyć akcje ", ["actions"], "."],
   "21b356f469c39669": "Nieczytane",
-  "32f0cde520fa2f89": "Otwórz automatyzację"
+  "32f0cde520fa2f89": "Otwórz automatyzację",
+  "644d95a026387f6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Odczytano czat grupowy",
+        "declined": "Odmówiono odczytu czatu grupowego",
+        "failed": "Nie udało się odczytać czatu grupowego",
+        "inProgress": "Odczytywanie czatu grupowego",
+        "other": "Odczytywanie czatu grupowego",
+        "stopped": "Zatrzymano odczyt czatu grupowego"
+      }
+    ]
+  ]
 }

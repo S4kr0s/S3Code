@@ -155,3 +155,7 @@ Read the matching doc before changing code in that area; code review enforces th
 - No continuously repainting animations; they peg the GPU on high-refresh displays.
 - Security matters, but do not over-index on dev-mode or maintainer-only features. Read [SECURITY.md](SECURITY.md) before auditing or triaging reports.
 - If a rule here fights the task in front of you, say so loudly and get a human sign-off before breaking it.
+
+## S3 Code fork
+
+This checkout is the S3 Code fork. Read [s3code/AGENTS.md](s3code/AGENTS.md) first: it sets the language boundary (German with the user, English for agents and engineering artifacts) and the fork's merge rules.

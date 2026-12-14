@@ -2,6 +2,7 @@ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { ThreadContextDragGhost } from "./chat/ThreadContextDragGhost";
+import { useCreateGroupChat } from "../groupChat/useCreateGroupChat";
 import { threadPullRequestLinkMode } from "@t3tools/client-runtime/thread-pull-request-compatibility";
 import { visibleThreadPullRequests } from "@t3tools/shared/threadPullRequests";
 
@@ -77,6 +78,7 @@ import {
   MessageSquareDashedIcon,
   LinkIcon,
   MessageSquareIcon,
+  MessagesSquareIcon,
   PaletteIcon,
   RotateCcwIcon,
   SettingsIcon,
@@ -567,6 +569,11 @@ function OpenCommandPaletteDialog(props: {
   const settingsSearchItems = useCommandPaletteSettingsItems(deferredQuery.trim().length > 0);
   const { activeDraftThread, activeThread, defaultProjectRef, handleNewThread } =
     useHandleNewThread();
+  const groupChatCreator = useCreateGroupChat({
+    preferredProject: activeThread
+      ? { environmentId: activeThread.environmentId, projectId: activeThread.projectId }
+      : defaultProjectRef,
+  });
   const paletteRouteTarget = useThreadRouteTarget();
   const projects = useProjects();
   const issuesPanelEnvironmentId =
@@ -1622,6 +1629,17 @@ function OpenCommandPaletteDialog(props: {
       icon: <MessageSquareDashedIcon className={ITEM_ICON_CLASS} />,
       shortcutCommand: "chat.newWithoutProject",
       run: () => startScratchThread(scratchTargetEnvironmentId),
+    });
+  }
+
+  if (!groupChatCreator.disabled) {
+    actionItems.push({
+      kind: "action",
+      value: "action:new-group-chat",
+      searchTerms: ["group chat", "room", "brainstorm", "multi agent", "chatroom", "new"],
+      title: gt`New group chat`,
+      icon: <MessagesSquareIcon className={ITEM_ICON_CLASS} />,
+      run: groupChatCreator.createGroupChat,
     });
   }
 

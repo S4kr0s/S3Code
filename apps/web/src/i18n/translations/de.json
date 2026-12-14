@@ -23542,5 +23542,200 @@
   "50423d47fe8e463f": "Diese Kopie kann keine Updates installieren. Starte das AppImage direkt oder installiere unter Ubuntu oder Debian das .deb-Paket.",
   "c38ec1ad5100c82e": "Manuelles Update erforderlich",
   "bfd4ecb7c3b3287e": "Downloads öffnen",
-  "f463760dbdf1e4fa": ["Aktualisiere T3 Code auf diesem Computer manuell auf ", ["version"], "."]
+  "f463760dbdf1e4fa": ["Aktualisiere T3 Code auf diesem Computer manuell auf ", ["version"], "."],
+  "2b0e743734f97ef0": "Sprachchat beenden",
+  "bf614004ffff1c66": "Sprachchat mit dem Agenten starten",
+  "bbc7916717f28519": "Stumm",
+  "077f9ec884e17e9e": "Mikrofon einschalten",
+  "7777229329a92acb": "Mikrofon stummschalten",
+  "9ba86c0014f703fa": "Verbinde…",
+  "90932f84ae486b2d": "Agent arbeitet…",
+  "bc3d02467ef15e20": "Hört zu",
+  "39bec11b13d53911": "Spricht",
+  "64b321ba8c55e006": "Lege auf…",
+  "6d8657422196411d": "Gespräch beendet",
+  "126172f58713125e": "Gespräch fehlgeschlagen",
+  "a6b87a6631e3766d": "Der Mikrofonzugriff wurde verweigert. Erlaube ihn in den Systemeinstellungen und versuche es erneut.",
+  "0ca295cb2cfddf09": "Kein Mikrofon verfügbar.",
+  "9e27ca30deeabe10": "Die Sprachverbindung konnte nicht aufgebaut werden.",
+  "091210391ef5613b": "Die Sprachverbindung wurde unterbrochen.",
+  "da422f8d035df6c0": "Kein OpenAI-Schlüssel gefunden. Lege einen Schlüsselbund-Eintrag namens „T3 Voice“ an oder hinterlege einen Schlüssel unter Einstellungen → Voice.",
+  "d9083162ad9d9e05": "Mehrere Schlüsselbund-Einträge heißen „T3 Voice“. Wähle aus, welcher verwendet werden soll.",
+  "67dacc55593a634e": "Der OpenAI-Schlüssel konnte nicht gelesen werden. Prüfe den Schlüsselbund-Eintrag oder Einstellungen → Voice.",
+  "e53d09ea3dc00af0": "OpenAI hat den Schlüssel abgelehnt oder das Konto hat kein Guthaben.",
+  "dc34fd619dea8ca7": "OpenAI drosselt den Sprachchat. Versuche es gleich noch einmal.",
+  "6e0a8c7b93a39333": "OpenAI konnte die Audio-Einrichtung dieses Browsers nicht annehmen.",
+  "25f12d607a2ac138": "Der Sprachchat konnte nicht starten.",
+  "8d297f1e0d8ef726": "Sprachchat · Push-to-Talk",
+  "159d9715fccd50d7": [["shortcut"], " gedrückt halten zum Sprechen"],
+  "e51fe536ebdc3f17": "Du, per Sprache",
+  "610faa5a33d608d7": "Sprachchat",
+  "ee9d67e705805aa3": "Sprachchat: Zum Sprechen halten",
+  "48498aee71dfdcb1": "Stimme",
+  "a47a197cf28bed87": "Die Stimme, mit der der Agent spricht. Eine Änderung gilt ab dem nächsten Anruf.",
+  "93857032b8bca9e3": "Stimme des Sprachchats",
+  "7c9e502fd8f04dcd": "Push-to-Talk",
+  "e21faa6cfcbbe897": "Das Mikrofon bleibt geschlossen, bis du das Push-to-Talk-Kürzel gedrückt hältst. Das Kürzel änderst du unter Tastenkürzel. Eine Änderung gilt ab dem nächsten Anruf.",
+  "faebe42732185b65": "Anruf-Overlay",
+  "3ee4a372191f7fae": "Zeigt den Anruf oben auf dem Bildschirm unter der Kamera, während du in anderen Apps arbeitest.",
+  "9d3fcd43a8a3192e": "Ein Update oder eine Prüfung läuft bereits.",
+  "bf21a3e799790a76": "Die Upstream-Nightlies konnten nicht abgerufen werden.",
+  "083cdc706cfea64d": "Das Update-Skript konnte nicht gestartet werden.",
+  "ef877d623b34dd12": "Dieser Server läuft nicht aus einem S3-Code-Checkout.",
+  "f3af0c5029b7f123": "unbekannt",
+  "d2381760281cf8e5": ["Basiert auf ", ["current"], ". Prüfe, ob es eine neuere Nightly gibt."],
+  "f72e8c3b4a6cae52": ["Basiert auf ", ["current"], ", der neuesten Nightly."],
+  "e1491e7c6be40ece": ["Basiert auf ", ["current"], ". Neueste Nightly: ", ["latest"], "."],
+  "6f434cb70048d260": "Aktualisiert. Starte S3 Code neu, um die neue Version zu laden.",
+  "d0b631cd51eb2efd": "Bereits auf dem neuesten Stand.",
+  "ca7be675837a1832": "Das Update ist fehlgeschlagen. Siehe Protokoll unten.",
+  "584d5595950b5f1c": "S3-Code-Updates",
+  "9e20e917d94bfa8b": "T3 Code Nightly",
+  "1c4cbab04f4d9c37": "Nightlies konnten nicht geprüft werden",
+  "901353009dc6d345": "Prüfen",
+  "3f026197356faf7a": "Das Update konnte nicht gestartet werden",
+  "6af3dc1c5d052bcd": "Neuer Gruppenchat",
+  "98c9d05e8459ca67": [["label"], " in nächste Nachricht einbeziehen"],
+  "7937022ed4a186d0": "Provider oder Modell suchen…",
+  "250531bbdda8a67f": "Modell hinzufügen abbrechen",
+  "5ee0dd3a480a9fdc": "Im aktuellen Berechtigungsmodus nicht verfügbar",
+  "261d49b82f4a9536": "Im aktuellen Modus nicht verfügbar",
+  "d76f635ed9a84ba4": "Modell hinzufügen",
+  "81455f5b24e73e15": "Keine Modelle",
+  "f85d1855651c0ba7": ["An ", ["name"]],
+  "b2fa95657153aa6a": [["count"], " Modelle"],
+  "f896b002a924a1c8": "Teilnehmer konnten nicht aktualisiert werden",
+  "a4b2fddb274e966e": "Antwortmodus konnte nicht geändert werden",
+  "6c18c8984fa89feb": "Wechsel zu Vollzugriff nicht möglich",
+  "8fa902efa321751d": [["providers"], " unterstützt keinen Vollzugriff."],
+  "c7f85d43a613a2fb": "Berechtigungen konnten nicht geändert werden",
+  "573e65208db9be2b": "Gruppenchat konnte nicht umbenannt werden",
+  "e4ab042bfcb128d5": "Keine Teilnehmer ausgewählt",
+  "439221b83545df68": "Wähle mindestens einen Teilnehmer aus oder erwähne ein Modell mit @.",
+  "68e0659cf15860dd": "Nachricht konnte nicht gesendet werden",
+  "a50de79c064b7944": "Teilnehmer konnte nicht gefragt werden",
+  "1cb3f3a8c17c6571": "Runde konnte nicht gestoppt werden",
+  "0f00fd5466c7c41f": "Gruppenchat-Navigation",
+  "8c439d4c0b1b7f8f": "Gruppenchat-Titel",
+  "b7a4c26d59035d53": "Gruppenchat umbenennen",
+  "11a6fb43b76afea1": "Parallel",
+  "30495e0e16d11cc7": "Sequenziell",
+  "074bca0820bf6ec1": "Freigabe erforderlich: Thread öffnen",
+  "7946ff37d82228ff": "Eingabe erforderlich: Thread öffnen",
+  "025612c60389dbe5": "Antwort des Teilnehmers fehlgeschlagen.",
+  "a70891f9d5e9a251": ["Antworten auf ", ["author"]],
+  "46a0cfe4778c6f6d": "Antwort kopieren",
+  "f93da03652b8fe10": "In Zwischenablage kopiert",
+  "497a025153ae45ab": [["author"], " erneut versuchen"],
+  "0a739b9cdff1858f": ["Thread von ", ["author"], " öffnen"],
+  "5db4c943723d575e": [["author"], ": Nichts Neues hinzuzufügen"],
+  "1b2df29162147938": "Trotzdem fragen",
+  "0b761547079b48b4": [["author"], " fragen"],
+  "a5fd48f8539cd6e8": "Teilnehmer erwähnen",
+  "4ad38363f259a2ad": "Antwort entfernen",
+  "045907e328e47e16": ["Nachricht an ", ["name"], "…"],
+  "b427708368c7f64b": "Nachricht an den Raum… (@ um ein Modell direkt anzusprechen)",
+  "69be63f1fcde4951": "Parallel: alle gewählten Modelle antworten gleichzeitig. Klicken für Sequenziell.",
+  "d9cc1b1dde0f7d4c": "Sequenziell: jedes Modell sieht vorherige Antworten derselben Runde. Klicken für Parallel.",
+  "c39331e1bffd293b": "Raum-Teilnehmer",
+  "9cd157bccf47baff": "Runde stoppen",
+  "2abb3bd01ff5e1df": "Gruppenchat wird geladen…",
+  "c26b06a6d205c521": "Dieser Gruppenchat wurde nicht gefunden.",
+  "74855b1be943c9f4": "Zurück zu Threads",
+  "9b20df3e21a3d401": "Umbenennen",
+  "6bfff6aae236cca4": "Neuer Gruppenchat",
+  "3200e860d6d9e98a": [
+    "Alle Teilnehmer sehen den gesamten Raumverlauf. Tippe",
+    " ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": "@handle"
+    },
+    " oder antworte auf eine Nachricht, um ein Modell direkt anzusprechen."
+  ],
+  "c30cb5d55a9329e8": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ": „",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    "“"
+  ],
+  "ee2e4562ff3c6874": "Wartet",
+  "4ded69266072369e": "Arbeitet…",
+  "7cda14a9e8aaefb0": "Gestoppt",
+  "66503eb2e1b5bc8d": [
+    "Antworten auf ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "1ccabf601afca356": "Hintergrund-Thread öffnen",
+  "7166cccebb4857e7": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    "hat gepasst"
+  ],
+  "d16547ba2fa1e782": [
+    "Antwort auf",
+    " ",
+    {
+      "t": "strong",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    ": „",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    "“"
+  ],
+  "fc6dd56e74518530": "Teilnehmer",
+  "3f6003cd02131be2": "1 für nächste Runde ausgewählt",
+  "30b04b844ff34e82": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " für nächste Runde ausgewählt"
+  ],
+  "e2a9cd3d5a5b3363": ["Löschen von ", ["title"], " bestätigen"],
+  "cce7e317053f62fd": "Löschen abbrechen",
+  "66794cb1a52a151b": "Gruppenchats",
+  "ff1728d6a7065373": "Arbeitet",
+  "ace3070cbeb32e31": "Weniger anzeigen",
+  "d6fc8b1c41dc890e": "Keine Modelle verfügbar",
+  "9e41c6cfe616006f": "Aktiviere mindestens einen Provider, bevor du einen Gruppenchat startest.",
+  "9ad819fd9ebc82dc": "Gruppenchat konnte nicht erstellt werden",
+  "644d95a026387f6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Gruppenchat gelesen",
+        "declined": "Lesen eines Gruppenchats abgelehnt",
+        "failed": "Gruppenchat konnte nicht gelesen werden",
+        "inProgress": "Gruppenchat wird gelesen",
+        "other": "Gruppenchat wird gelesen",
+        "stopped": "Lesen eines Gruppenchats abgebrochen"
+      }
+    ]
+  ],
+  "2301422e1bb59bee": "Gruppenchat-ID kopieren",
+  "57a6c5c62cbd17e8": "Gruppenchat-ID kopieren",
+  "2e0352a28631edd8": "Gruppenchat-ID kopiert",
+  "dd6d5c0c098f22ae": "Löschen"
 }

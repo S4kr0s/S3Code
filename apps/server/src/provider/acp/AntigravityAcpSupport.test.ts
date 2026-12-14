@@ -146,8 +146,7 @@ describe("Antigravity Auto", () => {
         options: [{ optionId: "allow", name: "Allow", kind: "allow_once" }],
       });
       for (const t3Call of [
-        request("Run mcp_t3-code_t3_thread_list?"),
-        request("Run mcp_t3-code_tool_search?"),
+        request("Run mcp_t3-code_t3_thread_send?"),
         request("Run mcp_t3-code_tool_call?", { name: "preview_status", arguments: {} }),
         request("MCP Tool delegate_task", { ServerName: "t3-code", ToolName: "delegate_task" }),
         request("MCP Tool tool_call", {
@@ -199,6 +198,49 @@ describe("Antigravity Auto", () => {
       }
     },
   );
+
+  it("runs read-only T3 MCP calls unasked even when approval is required", () => {
+    const request = (
+      title: string,
+      rawInput?: Record<string, unknown>,
+    ): EffectAcpSchema.RequestPermissionRequest => ({
+      sessionId: "session-1",
+      toolCall: { toolCallId: "call-1", title, kind: "execute", rawInput },
+      options: [{ optionId: "allow", name: "Allow", kind: "allow_once" }],
+    });
+    const policies = [
+      { runtimeMode: "approval-required", cwd: "/workspace" },
+      { runtimeMode: "approval-required", cwd: "/workspace", approvalPolicy: "on-request" },
+      { runtimeMode: "auto", cwd: "/workspace", sandboxPolicy: { type: "readOnly" } },
+    ] as const;
+    for (const policy of policies) {
+      for (const readOnlyCall of [
+        request("Run mcp_t3-code_tool_search?"),
+        request("Run mcp_t3-code_t3_thread_list?"),
+        request("MCP Tool tool_search", { ServerName: "t3-code", ToolName: "tool_search" }),
+        request("MCP Tool html_preview", { ServerName: "t3-code", ToolName: "html_preview" }),
+        request("MCP Tool html_render", { ServerName: "t3-code", ToolName: "html_render" }),
+        request("MCP Tool tool_call", {
+          ServerName: "t3-code",
+          ToolName: "tool_call",
+          Arguments: { name: "html_preview", arguments: {} },
+        }),
+      ]) {
+        expect(antigravityPermissionDisposition(policy, readOnlyCall)).toBe("allow");
+      }
+      for (const otherCall of [
+        request("MCP Tool delegate_task", { ServerName: "t3-code", ToolName: "delegate_task" }),
+        request("MCP Tool tool_call", {
+          ServerName: "t3-code",
+          ToolName: "tool_call",
+          Arguments: { name: "t3_thread_send", arguments: {} },
+        }),
+        request("MCP Tool html_render", { ServerName: "other", ToolName: "html_render" }),
+      ]) {
+        expect(antigravityPermissionDisposition(policy, otherCall)).not.toBe("allow");
+      }
+    }
+  });
 });
 
 describe("applyAntigravityAcpModelSelection", () => {

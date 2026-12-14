@@ -666,6 +666,23 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
+    "Read\nReading\nRead\na group chat",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Reading a group chat",
+            completed: "Read a group chat",
+            failed: "Failed to read a group chat",
+            declined: "Declined to read a group chat",
+            stopped: "Stopped reading a group chat",
+            other: "Reading a group chat",
+          },
+        )}`,
+    },
+  ],
+  [
     "Send\nSending\nSent\nto a T3 thread",
     {
       detail: ({ status }: { status: string }) =>

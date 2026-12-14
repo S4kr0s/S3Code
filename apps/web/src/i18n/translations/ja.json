@@ -22425,5 +22425,200 @@
   "50423d47fe8e463f": "このコピーでは更新をインストールできません。AppImage を直接実行するか、Ubuntu または Debian で .deb パッケージをインストールしてください。",
   "c38ec1ad5100c82e": "手動更新が必要です",
   "bfd4ecb7c3b3287e": "ダウンロードページを開く",
-  "f463760dbdf1e4fa": ["このマシンで T3 Code を手動で ", ["version"], " に更新してください。"]
+  "f463760dbdf1e4fa": ["このマシンで T3 Code を手動で ", ["version"], " に更新してください。"],
+  "2b0e743734f97ef0": "End voice chat",
+  "bf614004ffff1c66": "Start voice chat with the agent",
+  "bbc7916717f28519": "Muted",
+  "077f9ec884e17e9e": "Unmute microphone",
+  "7777229329a92acb": "Mute microphone",
+  "9ba86c0014f703fa": "Connecting…",
+  "90932f84ae486b2d": "Agent is working…",
+  "bc3d02467ef15e20": "Listening",
+  "39bec11b13d53911": "Speaking",
+  "64b321ba8c55e006": "Hanging up…",
+  "6d8657422196411d": "Call ended",
+  "126172f58713125e": "Call failed",
+  "a6b87a6631e3766d": "Microphone access was denied. Allow it in System Settings and try again.",
+  "0ca295cb2cfddf09": "No microphone is available.",
+  "9e27ca30deeabe10": "The voice connection could not be set up.",
+  "091210391ef5613b": "The voice connection was lost.",
+  "da422f8d035df6c0": "No OpenAI key found. Add a Keychain item named \"T3 Voice\" or set a key in Settings → Voice.",
+  "d9083162ad9d9e05": "Several Keychain items are named \"T3 Voice\". Choose which one to use.",
+  "67dacc55593a634e": "The OpenAI key could not be read. Check the Keychain item or Settings → Voice.",
+  "e53d09ea3dc00af0": "OpenAI rejected the key or the account has no credit.",
+  "dc34fd619dea8ca7": "OpenAI is rate limiting voice chat. Try again shortly.",
+  "6e0a8c7b93a39333": "OpenAI could not accept this browser's audio setup.",
+  "25f12d607a2ac138": "The voice chat could not start.",
+  "8d297f1e0d8ef726": "ボイスチャット · プッシュトゥトーク",
+  "159d9715fccd50d7": [["shortcut"], " を押している間に話す"],
+  "e51fe536ebdc3f17": "あなた（音声）",
+  "610faa5a33d608d7": "ボイスチャット",
+  "ee9d67e705805aa3": "ボイスチャット: 押して話す",
+  "48498aee71dfdcb1": "音声",
+  "a47a197cf28bed87": "エージェントが話す声です。変更は次の通話から適用されます。",
+  "93857032b8bca9e3": "ボイスチャットの声",
+  "7c9e502fd8f04dcd": "プッシュトゥトーク",
+  "e21faa6cfcbbe897": "プッシュトゥトークのショートカットを押している間だけマイクが有効になります。ショートカットはキーボードショートカットで変更できます。変更は次の通話から適用されます。",
+  "faebe42732185b65": "通話オーバーレイ",
+  "3ee4a372191f7fae": "他のアプリで作業中、画面上部のカメラの下に通話を表示します。",
+  "9d3fcd43a8a3192e": "更新またはチェックがすでに実行中です。",
+  "bf21a3e799790a76": "upstream のナイトリーを取得できませんでした。",
+  "083cdc706cfea64d": "更新スクリプトを開始できませんでした。",
+  "ef877d623b34dd12": "このサーバーは S3 Code のチェックアウトから実行されていません。",
+  "f3af0c5029b7f123": "不明",
+  "d2381760281cf8e5": ["ベース: ", ["current"], "。新しいナイトリーがあるか確認してください。"],
+  "f72e8c3b4a6cae52": ["ベース: ", ["current"], "（最新のナイトリー）。"],
+  "e1491e7c6be40ece": ["ベース: ", ["current"], "。最新のナイトリー: ", ["latest"], "。"],
+  "6f434cb70048d260": "更新しました。新しいバージョンを読み込むには S3 Code を再起動してください。",
+  "d0b631cd51eb2efd": "すでに最新です。",
+  "ca7be675837a1832": "更新に失敗しました。下のログを確認してください。",
+  "584d5595950b5f1c": "S3 Code の更新",
+  "9e20e917d94bfa8b": "T3 Code ナイトリー",
+  "1c4cbab04f4d9c37": "ナイトリーを確認できませんでした",
+  "901353009dc6d345": "確認",
+  "3f026197356faf7a": "更新を開始できませんでした",
+  "6af3dc1c5d052bcd": "New group chat",
+  "98c9d05e8459ca67": ["Include ", ["label"], " in next message"],
+  "7937022ed4a186d0": "Search provider or model…",
+  "250531bbdda8a67f": "Cancel add model",
+  "5ee0dd3a480a9fdc": "Unavailable in current permission mode",
+  "261d49b82f4a9536": "Unavailable in current mode",
+  "d76f635ed9a84ba4": "Add model",
+  "81455f5b24e73e15": "No models",
+  "f85d1855651c0ba7": ["To ", ["name"]],
+  "b2fa95657153aa6a": [["count"], " models"],
+  "f896b002a924a1c8": "Could not update participants",
+  "a4b2fddb274e966e": "Could not change turn mode",
+  "6c18c8984fa89feb": "Cannot switch to full access",
+  "8fa902efa321751d": [["providers"], " does not support full access."],
+  "c7f85d43a613a2fb": "Could not change permissions",
+  "573e65208db9be2b": "Could not rename group chat",
+  "e4ab042bfcb128d5": "No participants selected",
+  "439221b83545df68": "Select at least one participant or @mention a model.",
+  "68e0659cf15860dd": "Could not send message",
+  "a50de79c064b7944": "Could not ask participant",
+  "1cb3f3a8c17c6571": "Could not stop round",
+  "0f00fd5466c7c41f": "Group chat navigation",
+  "8c439d4c0b1b7f8f": "Group chat title",
+  "b7a4c26d59035d53": "Rename group chat",
+  "11a6fb43b76afea1": "Parallel",
+  "30495e0e16d11cc7": "Sequential",
+  "074bca0820bf6ec1": "Needs approval: Open thread",
+  "7946ff37d82228ff": "Needs input: Open thread",
+  "025612c60389dbe5": "Participant turn failed.",
+  "a70891f9d5e9a251": ["Reply to ", ["author"]],
+  "46a0cfe4778c6f6d": "Copy response",
+  "f93da03652b8fe10": "Copied to clipboard",
+  "497a025153ae45ab": ["Retry ", ["author"]],
+  "0a739b9cdff1858f": ["Inspect ", ["author"], " thread"],
+  "5db4c943723d575e": [["author"], ": Nothing new to add"],
+  "1b2df29162147938": "Ask anyway",
+  "0b761547079b48b4": ["Ask ", ["author"]],
+  "a5fd48f8539cd6e8": "Mention participant",
+  "4ad38363f259a2ad": "Clear reply",
+  "045907e328e47e16": ["Message ", ["name"], "…"],
+  "b427708368c7f64b": "Message room… (@ to address one participant)",
+  "69be63f1fcde4951": "Parallel: every targeted model responds at once. Click for Sequential.",
+  "d9cc1b1dde0f7d4c": "Sequential: each model sees earlier replies in the same round. Click for Parallel.",
+  "c39331e1bffd293b": "Room participants",
+  "9cd157bccf47baff": "Stop round",
+  "2abb3bd01ff5e1df": "Loading group chat…",
+  "c26b06a6d205c521": "This group chat was not found.",
+  "74855b1be943c9f4": "Back to threads",
+  "9b20df3e21a3d401": "Rename",
+  "6bfff6aae236cca4": "New group chat",
+  "3200e860d6d9e98a": [
+    "Every participant sees the full room history. Type",
+    " ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": "@handle"
+    },
+    " or reply to a message to address one model directly."
+  ],
+  "c30cb5d55a9329e8": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ": “",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    "”"
+  ],
+  "ee2e4562ff3c6874": "Waiting",
+  "4ded69266072369e": "Working…",
+  "7cda14a9e8aaefb0": "Stopped",
+  "66503eb2e1b5bc8d": [
+    "Reply to ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "1ccabf601afca356": "Open backing thread",
+  "7166cccebb4857e7": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    "passed"
+  ],
+  "d16547ba2fa1e782": [
+    "Replying to",
+    " ",
+    {
+      "t": "strong",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    ": “",
+    {
+      "i": 3,
+      "v": "v"
+    },
+    "”"
+  ],
+  "fc6dd56e74518530": "Participants",
+  "3f6003cd02131be2": "1 selected for next turn",
+  "30b04b844ff34e82": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " selected for next turn"
+  ],
+  "e2a9cd3d5a5b3363": ["Confirm delete ", ["title"]],
+  "cce7e317053f62fd": "Cancel delete",
+  "66794cb1a52a151b": "Group chats",
+  "ff1728d6a7065373": "Working",
+  "ace3070cbeb32e31": "Show fewer",
+  "d6fc8b1c41dc890e": "No available models",
+  "9e41c6cfe616006f": "Enable at least one provider before starting a group chat.",
+  "9ad819fd9ebc82dc": "Could not create group chat",
+  "644d95a026387f6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "グループチャットを読み取りました",
+        "declined": "グループチャットの読み取りを拒否しました",
+        "failed": "グループチャットを読み取れませんでした",
+        "inProgress": "グループチャットを読み取り中",
+        "other": "グループチャットを読み取り中",
+        "stopped": "グループチャットの読み取りを停止しました"
+      }
+    ]
+  ],
+  "2301422e1bb59bee": "グループチャットIDをコピー",
+  "57a6c5c62cbd17e8": "グループチャットIDをコピー",
+  "2e0352a28631edd8": "グループチャットIDをコピーしました",
+  "dd6d5c0c098f22ae": "削除"
 }

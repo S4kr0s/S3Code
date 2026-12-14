@@ -67,6 +67,9 @@ const RPC_AGGREGATES = {
   [WS_METHODS.providerInstallRemove]: "provider",
   [WS_METHODS.serverUpdateServer]: "server",
   [WS_METHODS.serverUpdateServerWithProgress]: "server",
+  [WS_METHODS.s3UpdateSubscribeStatus]: "server",
+  [WS_METHODS.s3UpdateCheck]: "server",
+  [WS_METHODS.s3UpdateRun]: "server",
   [WS_METHODS.serverCommitDesktopUpdate]: "server",
   [WS_METHODS.serverUpsertKeybinding]: "server",
   [WS_METHODS.serverRemoveKeybinding]: "server",
@@ -287,6 +290,16 @@ const RPC_AGGREGATES = {
   [WS_METHODS.subscribeServerConfig]: "server",
   [WS_METHODS.subscribeServerLifecycle]: "server",
   [WS_METHODS.subscribeAuthAccess]: "auth",
+  [WS_METHODS.groupChatList]: "groupChat",
+  [WS_METHODS.groupChatSubscribeList]: "groupChat",
+  [WS_METHODS.groupChatGet]: "groupChat",
+  [WS_METHODS.groupChatSubscribeRoom]: "groupChat",
+  [WS_METHODS.groupChatCreate]: "groupChat",
+  [WS_METHODS.groupChatUpdate]: "groupChat",
+  [WS_METHODS.groupChatDelete]: "groupChat",
+  [WS_METHODS.groupChatSend]: "groupChat",
+  [WS_METHODS.groupChatAskAnyway]: "groupChat",
+  [WS_METHODS.groupChatStop]: "groupChat",
 } as const satisfies Readonly<Record<WsRpcMethod, string>>;
 
 const RPC_SPAN_PREFIX = "ws.rpc";

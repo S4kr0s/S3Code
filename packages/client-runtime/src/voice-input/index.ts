@@ -58,4 +58,5 @@ export {
   prepareSpeechSynthesis,
   removeSpeechSynthesisModel,
   startSpeechSynthesis,
+  startVoiceChatSession,
 } from "./environment.ts";

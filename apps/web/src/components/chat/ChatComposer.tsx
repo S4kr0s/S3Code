@@ -185,6 +185,11 @@ import {
   type VoiceInputPersistentDraft,
 } from "../../speech/useEnvironmentSpeechInput";
 import {
+  ComposerVoiceChatPanelHost,
+  ComposerVoiceChatSlot,
+  useVoiceChatActive,
+} from "./ComposerVoiceChat";
+import {
   ComposerDictationLevel,
   ComposerDictationLevelPill,
   ComposerSpeechControls,
@@ -2227,7 +2232,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   };
   const readComposerSnapshotStable = useStableCallback(readComposerSnapshot);
 
+  const voiceChatActive = useVoiceChatActive();
   const dictationDisabled =
+    voiceChatActive ||
     !canOperateThread ||
     environmentUnavailable !== null ||
     projectSelectionRequired ||
@@ -4548,6 +4555,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       data-chat-composer-form="true"
       {...threadContextDropTargetProps()}
     >
+      <ComposerVoiceChatPanelHost keybindings={keybindings} />
       {dictationPill === null ? null : dictationPillHost ? (
         createPortal(dictationPill, dictationPillHost)
       ) : (
@@ -4997,6 +5005,16 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                     keepFullHistory={props.keepFullHistory}
                     onToggleKeepFullHistory={props.onToggleKeepFullHistory}
                   >
+                    <ComposerVoiceChatSlot
+                      routeThreadRef={routeThreadRef}
+                      disabled={
+                        routeKind !== "server" ||
+                        !activeThread ||
+                        !canOperateThread ||
+                        speechInput.state.phase !== "idle"
+                      }
+                      keybindings={keybindings}
+                    />
                     {speechControls}
                     <VoiceInputSetup
                       environmentId={speechInput.transcriptionEnvironmentId}

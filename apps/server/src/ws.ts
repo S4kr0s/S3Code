@@ -246,6 +246,8 @@ import * as ServerSettings from "./serverSettings.ts";
 import { invalidateSettingsSecrets } from "./sourceControl/sourceControlHostSecrets.ts";
 import * as DatabaseStorage from "./persistence/DatabaseStorage.ts";
 import * as StorageCleanup from "./storageCleanup.ts";
+import * as S3Update from "./s3update/S3Update.ts";
+import * as GroupChatService from "./groupChat/GroupChatService.ts";
 import * as TerminalManager from "./terminal/Manager.ts";
 import { makePrepareTerminalLaunch } from "./workspace/restoreMissingWorktree.ts";
 import { terminalOutputStream, withOutputWindow } from "./terminal/OutputProtocol.ts";
@@ -2193,6 +2195,8 @@ export const layerWsRpc = (
       const config = yield* ServerConfig.ServerConfig;
       const lifecycleEvents = yield* ServerLifecycleEvents.ServerLifecycleEvents;
       const storageCleanup = yield* StorageCleanup.StorageCleanup;
+      const s3Update = yield* S3Update.S3Update;
+      const groupChat = yield* GroupChatService.GroupChatService;
       const databaseStorage = yield* DatabaseStorage.DatabaseStorage;
       const serverSettings = yield* ServerSettings.ServerSettingsService;
       const hostEnvironment = yield* HostProcess.Environment;
@@ -3667,6 +3671,19 @@ export const layerWsRpc = (
         [WS_METHODS.serverGetStorageCleanupReport]: () => storageCleanup.reports,
         [WS_METHODS.serverGetDatabaseStorage]: () => databaseStorage.status,
         [WS_METHODS.serverReclaimDatabaseSpace]: () => databaseStorage.requestReclaim,
+        [WS_METHODS.s3UpdateSubscribeStatus]: () => s3Update.status,
+        [WS_METHODS.s3UpdateCheck]: () => s3Update.check,
+        [WS_METHODS.s3UpdateRun]: () => s3Update.run,
+        [WS_METHODS.groupChatList]: (input) => groupChat.list(input),
+        [WS_METHODS.groupChatSubscribeList]: () => groupChat.subscribeList,
+        [WS_METHODS.groupChatGet]: (input) => groupChat.get(input),
+        [WS_METHODS.groupChatSubscribeRoom]: (input) => groupChat.subscribeRoom(input),
+        [WS_METHODS.groupChatCreate]: (input) => groupChat.create(input),
+        [WS_METHODS.groupChatUpdate]: (input) => groupChat.update(input),
+        [WS_METHODS.groupChatDelete]: (input) => groupChat.delete(input),
+        [WS_METHODS.groupChatSend]: (input) => groupChat.send(input),
+        [WS_METHODS.groupChatAskAnyway]: (input) => groupChat.askAnyway(input),
+        [WS_METHODS.groupChatStop]: (input) => groupChat.stop(input),
         [WS_METHODS.peerLinksList]: (_input) =>
           peerLinks.list.pipe(Effect.map((links) => ({ links }))),
         [WS_METHODS.peerLinksNames]: (_input) =>

@@ -91,6 +91,7 @@ import {
   EnvironmentSpeechStatus,
   EnvironmentSpeechTranscriptionResult,
 } from "./speech.ts";
+import { VoiceChatError, VoiceChatSessionRequest, VoiceChatSessionResult } from "./voiceChat.ts";
 import { PeerLinkClientPairingCredential, PeerLinkClientPairingRequest } from "./peerLink.ts";
 import { SecretReference } from "./secretReference.ts";
 import {
@@ -1034,6 +1035,14 @@ export class EnvironmentVoiceHttpApi extends HttpApiGroup.make("voice")
       headers: OptionalBearerHeaders,
       success: CloudSpeechModels,
       error: [...EnvironmentScopedOperationErrors, CloudSpeechError],
+    }).middleware(EnvironmentAuthenticatedAuth),
+  )
+  .add(
+    HttpApiEndpoint.post("startVoiceChat", "/api/voice/chat/session", {
+      headers: OptionalBearerHeaders,
+      payload: VoiceChatSessionRequest,
+      success: VoiceChatSessionResult,
+      error: [...EnvironmentScopedOperationErrors, VoiceChatError],
     }).middleware(EnvironmentAuthenticatedAuth),
   )
   .add(

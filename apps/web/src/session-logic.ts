@@ -135,6 +135,14 @@ export type TimelineEntry = (
     }
   | {
       readonly id: string;
+      /** A spoken turn from S3 Code's voice chat; kept on this device, not in the thread. */
+      readonly kind: "voice-turn";
+      readonly createdAt: string;
+      readonly speaker: "user" | "assistant";
+      readonly text: string;
+    }
+  | {
+      readonly id: string;
       readonly kind: "mcp-app";
       readonly createdAt: string;
       readonly runId: RunId | null;

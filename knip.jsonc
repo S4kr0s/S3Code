@@ -14,6 +14,8 @@
         ".github/scripts/thread-transfer-report.cjs",
         ".github/scripts/pr-limits.cjs",
         ".github/scripts/test-delta.cjs",
+        // S3 Code's maintainer scripts run with plain Node; the update script imports server helpers.
+        "s3code/scripts/*.ts",
       ],
       "vite": { "entry": [".github/**/*.test.cjs"] },
       "vitest": { "entry": [".github/**/*.test.cjs"] },

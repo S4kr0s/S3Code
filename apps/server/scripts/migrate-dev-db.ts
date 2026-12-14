@@ -238,7 +238,8 @@ const memberIsVisible = (sql: SqlClient.SqlClient) => sql`
   AND json_extract(member.payload_json, '$.archivedAt') IS NULL
   AND json_extract(member.payload_json, '$.lineage.relationshipToParent') IS NOT 'subagent'
   AND json_extract(member.payload_json, '$.lineage.sideChat') IS NOT 1
-  AND json_extract(member.payload_json, '$.lineage.workflowStep') IS NOT 1`;
+  AND json_extract(member.payload_json, '$.lineage.workflowStep') IS NOT 1
+  AND json_extract(member.payload_json, '$.lineage.groupChat') IS NOT 1`;
 
 // One read transaction keeps the copy, and its legacy-thread guard, consistent with concurrent
 // server writes. The server imports V1 threads at boot, and the copy keeps only threads with V2

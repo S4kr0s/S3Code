@@ -274,6 +274,9 @@ import { SidebarChromeFooter, SidebarChromeHeader } from "./sidebar/SidebarChrom
 import { isSidebarUtilityPage } from "./sidebar/mainAppLocation";
 import { onNavigationBlocked } from "../lib/navigationBlockers";
 import { SidebarThreadHeader } from "./sidebar/SidebarThreadHeader";
+import { SidebarGroupChatList } from "../groupChat/SidebarGroupChatList";
+import { useCreateGroupChat } from "../groupChat/useCreateGroupChat";
+import { useEnvironmentProviders } from "../state/environments";
 import { SidebarProjectScopeMenu } from "./sidebar/SidebarProjectScopeMenu";
 import {
   composerDraftHasUserContent,
@@ -3533,6 +3536,22 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       )
     : null;
 
+  const environmentProvidersMap = useEnvironmentProviders();
+  const groupChatEnvironmentIds = Array.from(environmentProvidersMap.keys());
+  const preferredGroupChatProject =
+    newThreadContext.activeThread !== null
+      ? {
+          environmentId: newThreadContext.activeThread.environmentId,
+          projectId: newThreadContext.activeThread.projectId,
+        }
+      : newThreadContext.defaultProjectRef;
+  const groupChatCreator = useCreateGroupChat({
+    preferredProject: preferredGroupChatProject,
+    onBeforeCreate: () => {
+      if (isMobile) setOpenMobile(false);
+    },
+  });
+
   const handleNewThreadClick = (event?: ReactMouseEvent) => {
     const scopedProjectRef = resolveScopedNewThreadProjectRef({
       shiftKey: event?.shiftKey ?? false,
@@ -3610,6 +3629,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               }
               onNewThread={handleNewThreadClick}
               newThreadDisabled={projects.length === 0}
+              onNewGroupChat={() => void groupChatCreator.createGroupChat()}
+              newGroupChatDisabled={groupChatCreator.disabled}
               newThreadShortcutLabel={newThreadShortcutLabel}
               newThreadInProjectShortcutLabel={newThreadInProjectShortcutLabel}
               showNewThreadInProjectHint={
@@ -3760,6 +3781,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 <T>No threads yet</T>
               )}
             </div>
+          ) : null}
+          {!isSearchingThreads ? (
+            <SidebarGroupChatList
+              environmentIds={groupChatEnvironmentIds}
+              providersByEnvironment={environmentProvidersMap}
+              scopedProjects={scopedProjectRefs}
+              onSelectRoom={() => {
+                if (isMobile) setOpenMobile(false);
+              }}
+            />
           ) : null}
           {!isSearchingThreads ? (
             <DndContext

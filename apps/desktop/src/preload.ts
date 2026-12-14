@@ -13,6 +13,10 @@ import { contextBridge, ipcRenderer, webFrame, webUtils } from "electron";
 
 import * as IpcChannels from "./ipc/channels.ts";
 import { mergeLegacyLocalStorage } from "./legacyLocalStorageMerge.ts";
+import {
+  VOICE_CALL_OVERLAY_COMMAND_CHANNEL,
+  VOICE_CALL_OVERLAY_UPDATE_CHANNEL,
+} from "./s3/voiceCallOverlayChannels.ts";
 
 declare const __T3CODE_BUILD_CONNECT_CONFIG__: NonNullable<DesktopBridge["connectConfig"]> | null;
 
@@ -107,6 +111,18 @@ function unwrapEnsureSshEnvironmentResult(result: unknown) {
 
 // Toggling this setting relaunches the app; cache per window to avoid repeated sync IPC.
 let cachedLocalEnvironmentEnabled: boolean | undefined;
+
+// S3 Code: the voice call overlay. Kept apart from desktopBridge to keep upstream merges small.
+contextBridge.exposeInMainWorld("s3VoiceCallOverlay", {
+  update: (state: unknown) => ipcRenderer.send(VOICE_CALL_OVERLAY_UPDATE_CHANNEL, state),
+  onCommand: (listener: (action: string) => void) => {
+    const wrapped = (_event: Electron.IpcRendererEvent, action: unknown) => {
+      if (typeof action === "string") listener(action);
+    };
+    ipcRenderer.on(VOICE_CALL_OVERLAY_COMMAND_CHANNEL, wrapped);
+    return () => ipcRenderer.removeListener(VOICE_CALL_OVERLAY_COMMAND_CHANNEL, wrapped);
+  },
+});
 
 contextBridge.exposeInMainWorld("desktopBridge", {
   connectConfig: __T3CODE_BUILD_CONNECT_CONFIG__,

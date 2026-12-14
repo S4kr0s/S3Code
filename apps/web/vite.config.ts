@@ -16,6 +16,7 @@ import { DEV_PROXIED_PATH_PREFIXES } from "@t3tools/shared/devProxy";
 
 import { cliTestFiles } from "../../scripts/lib/cli-test-files";
 import { loadRepoEnv } from "../../scripts/lib/public-config";
+import { s3BrandPlugin } from "../../scripts/lib/s3-brand-vite-plugin";
 import { resolveTaggedSourceVersion } from "../../scripts/lib/tagged-source-version";
 import { thirdPartyLicensesPlugin } from "../../scripts/lib/third-party-licenses";
 import { desktopFrontendPlugin } from "./vite/desktopFrontend";
@@ -402,6 +403,7 @@ export default defineConfig(({ command, mode }) => {
     (command === "build" && !builtDev
       ? resolveTaggedSourceVersion(`${import.meta.dirname}/../..`, pkg.version)
       : pkg.version);
+  const s3Brand = command === "build" && !builtDev && !bundledDev;
   return {
     run: {
       tasks: {},
@@ -432,6 +434,7 @@ export default defineConfig(({ command, mode }) => {
       tailwindPlugins(bundledDev),
       warmBundledDevPlugin(),
       bundledDev ? bundledDevStableNamesPlugin() : undefined,
+      s3Brand ? s3BrandPlugin({ appDir: import.meta.dirname, gtPackage: "gt-react" }) : undefined,
     ],
     optimizeDeps: {
       include: [
@@ -544,7 +547,13 @@ export default defineConfig(({ command, mode }) => {
         },
       },
     },
-    worker: { format: "es", plugins: () => [wholeCjkFontsOnlyPlugin()] },
+    worker: {
+      format: "es",
+      plugins: () => [
+        wholeCjkFontsOnlyPlugin(),
+        s3Brand ? s3BrandPlugin({ appDir: import.meta.dirname, gtPackage: "gt-react" }) : undefined,
+      ],
+    },
     test: {
       projects: [
         ...(namesUnitTest === false ? [] : [defineProject(unitTestProject)]),

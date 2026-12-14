@@ -37,6 +37,7 @@ import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
 import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
 import packageJson from "../../../package.json" with { type: "json" };
 import { TOOL_CALL, TOOL_SEARCH } from "../../mcp/McpToolExposure.ts";
+import { CLAUDE_READ_ONLY_T3_MCP_ALLOWED_TOOLS } from "../../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
 import { ANTIGRAVITY_PLUGIN_MANIFEST_PATHS } from "../Drivers/AntigravitySkills.ts";
 import { normalizeAntigravitySessionUpdate } from "./AntigravityProtocol.ts";
 
@@ -259,10 +260,32 @@ function isAntigravityT3McpRequest(request: EffectAcpSchema.RequestPermissionReq
   return tool !== undefined && isAntigravityT3McpTool(tool, rawInput);
 }
 
+// S3: read-only T3 tools (html_render, thread reads) change nothing outside T3, so every mode
+// runs them unasked, as Claude does.
+const READ_ONLY_T3_MCP_TOOLS: ReadonlySet<string> = new Set([
+  TOOL_SEARCH,
+  ...CLAUDE_READ_ONLY_T3_MCP_ALLOWED_TOOLS.map((tool) => tool.replace(/^mcp__t3-code__/, "")),
+]);
+
+function isReadOnlyAntigravityT3McpRequest(
+  request: EffectAcpSchema.RequestPermissionRequest,
+): boolean {
+  if (!isAntigravityT3McpRequest(request)) return false;
+  const title = request.toolCall.title?.trim() ?? "";
+  const rawInput = unknownRecord(request.toolCall.rawInput);
+  const proxiedTool = ANTIGRAVITY_PROXIED_MCP_TITLE.exec(title)?.groups?.tool;
+  const tool = proxiedTool ?? ANTIGRAVITY_T3_MCP_TITLE.exec(title)?.groups?.tool;
+  const toolArgs = proxiedTool === undefined ? rawInput : unknownRecord(rawInput?.Arguments);
+  const target =
+    tool === TOOL_CALL && typeof toolArgs?.name === "string" ? toolArgs.name.trim() : tool;
+  return target !== undefined && READ_ONLY_T3_MCP_TOOLS.has(target);
+}
+
 export function antigravityPermissionDisposition(
   policy: AcpRuntimePolicy,
   request: EffectAcpSchema.RequestPermissionRequest,
 ) {
+  if (isReadOnlyAntigravityT3McpRequest(request)) return "allow";
   const disposition = acpPermissionDisposition(policy, request);
   if (disposition === "deny") return "deny";
   // T3 authorizes its own MCP server, so Auto and Auto-accept edits run it unasked, as Claude does.

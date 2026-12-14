@@ -1,5 +1,5 @@
 import { useGT } from "gt-react";
-import { HistoryIcon, SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
+import { HistoryIcon, MessagesSquareIcon, SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
 import {
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -21,6 +21,8 @@ export interface SidebarThreadHeaderProps {
   projectScope: ReactNode;
   onNewThread: (event: ReactMouseEvent) => void;
   newThreadDisabled: boolean;
+  onNewGroupChat?: (() => void) | undefined;
+  newGroupChatDisabled?: boolean | undefined;
   newThreadShortcutLabel: string | null | undefined;
   newThreadInProjectShortcutLabel: string | null | undefined;
   showNewThreadInProjectHint: boolean;
@@ -39,6 +41,8 @@ export function SidebarThreadHeader({
   projectScope,
   onNewThread,
   newThreadDisabled,
+  onNewGroupChat,
+  newGroupChatDisabled,
   newThreadShortcutLabel,
   newThreadInProjectShortcutLabel,
   showNewThreadInProjectHint,
@@ -151,6 +155,16 @@ export function SidebarThreadHeader({
         >
           <SquarePenIcon />
         </SidebarHeaderIconButton>
+        {onNewGroupChat ? (
+          <SidebarHeaderIconButton
+            label={gt`New group chat`}
+            tooltip={gt`New group chat`}
+            disabled={newGroupChatDisabled ?? newThreadDisabled}
+            onClick={onNewGroupChat}
+          >
+            <MessagesSquareIcon />
+          </SidebarHeaderIconButton>
+        ) : null}
       </div>
     </div>
   );

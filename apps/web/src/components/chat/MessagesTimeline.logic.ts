@@ -738,6 +738,13 @@ type MessagesTimelineRowContent =
       text: string;
     }
   | {
+      kind: "voice-turn";
+      id: string;
+      createdAt: string;
+      speaker: "user" | "assistant";
+      text: string;
+    }
+  | {
       kind: "mcp-app";
       id: string;
       createdAt: string;
@@ -925,6 +932,7 @@ function deriveSupersededAttemptFolds(
       entry.kind === "html-render" ||
       entry.kind === "mcp-app" ||
       entry.kind === "sent-message" ||
+      entry.kind === "voice-turn" ||
       timelineEntryIsPersistentResourceCard(entry) ||
       liveSubagentEntryIds.has(entry.id) ||
       (entry.kind === "work" && entry.entry.itemType === "system_notice")
@@ -2631,6 +2639,17 @@ export function deriveMessagesTimelineRows(
       continue;
     }
 
+    if (timelineEntry.kind === "voice-turn") {
+      nextRows.push({
+        kind: "voice-turn",
+        id: timelineEntry.id,
+        createdAt: timelineEntry.createdAt,
+        speaker: timelineEntry.speaker,
+        text: timelineEntry.text,
+      });
+      continue;
+    }
+
     if (timelineEntry.kind === "sent-message") {
       nextRows.push({
         kind: "sent-message",
@@ -3292,6 +3311,11 @@ function isRowUnchanged(a: MessagesTimelineRow, b: MessagesTimelineRow): boolean
     case "sent-message": {
       const bs = b as typeof a;
       return a.createdAt === bs.createdAt && a.text === bs.text;
+    }
+
+    case "voice-turn": {
+      const bv = b as typeof a;
+      return a.createdAt === bv.createdAt && a.speaker === bv.speaker && a.text === bv.text;
     }
 
     case "mcp-app": {

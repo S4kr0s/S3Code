@@ -14085,5 +14085,19 @@
     "."
   ],
   "21b356f469c39669": "Não lida",
-  "32f0cde520fa2f89": "Abrir automação"
+  "32f0cde520fa2f89": "Abrir automação",
+  "644d95a026387f6d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Chat em grupo lido",
+        "declined": "Leitura de chat em grupo recusada",
+        "failed": "Não foi possível ler o chat em grupo",
+        "inProgress": "Lendo um chat em grupo",
+        "other": "Lendo um chat em grupo",
+        "stopped": "Leitura de chat em grupo interrompida"
+      }
+    ]
+  ]
 }

@@ -517,6 +517,25 @@ import {
   SourceControlSignInResult,
 } from "./sourceControl.ts";
 import { VcsError } from "./vcs.ts";
+import { S3UpdateError, S3UpdateStatus } from "./s3Update.ts";
+import {
+  GroupChatAskAnywayInput,
+  GroupChatAskAnywayResult,
+  GroupChatCreateInput,
+  GroupChatDeleteInput,
+  GroupChatError,
+  GroupChatGetInput,
+  GroupChatGetResult,
+  GroupChatListInput,
+  GroupChatListResult,
+  GroupChatListStreamEvent,
+  GroupChatRoomStreamEvent,
+  GroupChatSendInput,
+  GroupChatSendResult,
+  GroupChatStopInput,
+  GroupChatStopResult,
+  GroupChatUpdateInput,
+} from "./groupChat.ts";
 import { Project, ProjectMutation, ProjectMutationError } from "./project.ts";
 
 export const WS_METHODS = {
@@ -791,6 +810,21 @@ export const WS_METHODS = {
   subscribeServerLifecycle: "subscribeServerLifecycle",
   subscribeAuthAccess: "subscribeAuthAccess",
   subscribeResourceTelemetry: "subscribeResourceTelemetry",
+
+  s3UpdateSubscribeStatus: "s3Update.subscribeStatus",
+  s3UpdateCheck: "s3Update.check",
+  s3UpdateRun: "s3Update.run",
+
+  groupChatList: "groupChat.list",
+  groupChatSubscribeList: "groupChat.subscribeList",
+  groupChatGet: "groupChat.get",
+  groupChatSubscribeRoom: "groupChat.subscribeRoom",
+  groupChatCreate: "groupChat.create",
+  groupChatUpdate: "groupChat.update",
+  groupChatDelete: "groupChat.delete",
+  groupChatSend: "groupChat.send",
+  groupChatAskAnyway: "groupChat.askAnyway",
+  groupChatStop: "groupChat.stop",
 } as const;
 
 const WsServerUpsertKeybindingRpc = Rpc.make(WS_METHODS.serverUpsertKeybinding, {
@@ -1090,6 +1124,87 @@ const WsThreadHandoffAdoptRpc = Rpc.make(WS_METHODS.threadHandoffAdopt, {
 const WsServerReclaimDatabaseSpaceRpc = Rpc.make(WS_METHODS.serverReclaimDatabaseSpace, {
   payload: Schema.Struct({}),
   error: Schema.Union([DatabaseReclaimError, EnvironmentAuthorizationError]),
+});
+
+const WsS3UpdateSubscribeStatusRpc = Rpc.make(WS_METHODS.s3UpdateSubscribeStatus, {
+  payload: Schema.Struct({}),
+  success: S3UpdateStatus,
+  error: EnvironmentAuthorizationError,
+  stream: true,
+});
+
+const WsS3UpdateCheckRpc = Rpc.make(WS_METHODS.s3UpdateCheck, {
+  payload: Schema.Struct({}),
+  success: S3UpdateStatus,
+  error: Schema.Union([S3UpdateError, EnvironmentAuthorizationError]),
+});
+
+/** Starts the update script and returns; progress arrives on the status stream. */
+const WsS3UpdateRunRpc = Rpc.make(WS_METHODS.s3UpdateRun, {
+  payload: Schema.Struct({}),
+  error: Schema.Union([S3UpdateError, EnvironmentAuthorizationError]),
+});
+
+const WsGroupChatListRpc = Rpc.make(WS_METHODS.groupChatList, {
+  payload: GroupChatListInput,
+  success: GroupChatListResult,
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsGroupChatSubscribeListRpc = Rpc.make(WS_METHODS.groupChatSubscribeList, {
+  payload: Schema.Struct({}),
+  success: GroupChatListStreamEvent,
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const WsGroupChatGetRpc = Rpc.make(WS_METHODS.groupChatGet, {
+  payload: GroupChatGetInput,
+  success: GroupChatGetResult,
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsGroupChatSubscribeRoomRpc = Rpc.make(WS_METHODS.groupChatSubscribeRoom, {
+  payload: GroupChatGetInput,
+  success: GroupChatRoomStreamEvent,
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const WsGroupChatCreateRpc = Rpc.make(WS_METHODS.groupChatCreate, {
+  payload: GroupChatCreateInput,
+  success: GroupChatGetResult,
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsGroupChatUpdateRpc = Rpc.make(WS_METHODS.groupChatUpdate, {
+  payload: GroupChatUpdateInput,
+  success: GroupChatGetResult,
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsGroupChatDeleteRpc = Rpc.make(WS_METHODS.groupChatDelete, {
+  payload: GroupChatDeleteInput,
+  success: Schema.Struct({}),
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsGroupChatSendRpc = Rpc.make(WS_METHODS.groupChatSend, {
+  payload: GroupChatSendInput,
+  success: GroupChatSendResult,
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsGroupChatAskAnywayRpc = Rpc.make(WS_METHODS.groupChatAskAnyway, {
+  payload: GroupChatAskAnywayInput,
+  success: GroupChatAskAnywayResult,
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsGroupChatStopRpc = Rpc.make(WS_METHODS.groupChatStop, {
+  payload: GroupChatStopInput,
+  success: GroupChatStopResult,
+  error: Schema.Union([GroupChatError, EnvironmentAuthorizationError]),
 });
 
 const WsPeerLinksListRpc = Rpc.make(WS_METHODS.peerLinksList, {
@@ -2754,6 +2869,19 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerGetDatabaseStorageRpc,
   WsServerGetSettingsRpc,
   WsServerReclaimDatabaseSpaceRpc,
+  WsS3UpdateSubscribeStatusRpc,
+  WsS3UpdateCheckRpc,
+  WsS3UpdateRunRpc,
+  WsGroupChatListRpc,
+  WsGroupChatSubscribeListRpc,
+  WsGroupChatGetRpc,
+  WsGroupChatSubscribeRoomRpc,
+  WsGroupChatCreateRpc,
+  WsGroupChatUpdateRpc,
+  WsGroupChatDeleteRpc,
+  WsGroupChatSendRpc,
+  WsGroupChatAskAnywayRpc,
+  WsGroupChatStopRpc,
   WsServerUpdateSettingsRpc,
   WsPeerLinksListRpc,
   WsPeerLinksNamesRpc,
