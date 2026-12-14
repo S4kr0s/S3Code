@@ -57,7 +57,8 @@ jobs:
   release:
     needs: find
     if: needs.find.outputs.todo != ''
-    runs-on: macos-15
+    # The Apple Speech helper needs Xcode 26 or later.
+    runs-on: macos-26
     timeout-minutes: 180
     steps:
       - name: Check out
@@ -79,6 +80,7 @@ jobs:
 
       - name: Prepare git and corepack
         run: |
+          xcodebuild -version
           npm install --global corepack@latest
           echo "$(npm prefix --global)/bin" >> "$GITHUB_PATH"
           git config user.name "S3 Code release"
