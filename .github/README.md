@@ -40,7 +40,7 @@ Put several agents in one room and let them brainstorm, review each other or spl
 
 ### One-click updates that follow T3 Code
 
-S3 Code follows T3 Code. Within about an hour of each T3 Code release, an automated build merges S3 Code's changes on top, signs, notarizes and publishes it here with the same version. When an update is ready, click the update button at the bottom left of the sidebar. That's all.
+S3 Code follows T3 Code. Within about an hour of each T3 Code release, an automated build merges S3 Code's changes on top, signs, notarizes and publishes it here with the same version. For now, use the nightly track: stable builds appear only once T3 Code ships its next stable release. When an update is ready, click the update button at the bottom left of the sidebar. That's all.
 
 ## Install
 

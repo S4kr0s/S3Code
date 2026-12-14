@@ -57,10 +57,10 @@ Repository secrets it needs:
 - `MAC_CERTIFICATE_P12` (base64) and `MAC_CERTIFICATE_PASSWORD`: the Developer ID Application certificate and its key.
 - `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`: for notarization.
 
-To publish by hand instead, you need the certificate in the login keychain, a notarytool keychain profile (`xcrun notarytool store-credentials <profile> --apple-id <id> --team-id <team>`), and the GitHub CLI signed in with push access:
+To publish by hand (a fallback when the workflow is down), pull `main` first, since the workflow may already have merged the same tag. You need the certificate in the login keychain, a notarytool keychain profile (`xcrun notarytool store-credentials <profile> --apple-id <id> --team-id <team>`), and the GitHub CLI signed in with push access:
 
 ```sh
 s3code/scripts/install-s3-app.sh --publish-repo <owner>/S3Code --notary-profile <profile>
 ```
 
-This builds HEAD signed and notarized, pushes it to `main` (fast-forward only), creates the release, and installs the app. The installed app remembers both values, so each later click on its update button publishes the merged update the same way. A release that already exists is left alone.
+This builds HEAD signed and notarized, pushes it to `main` (fast-forward only), creates the release, and installs the app. A release that already exists is left alone. An app installed this way keeps updating from source and publishing; install a release build afterwards so it does not race the workflow.
