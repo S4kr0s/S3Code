@@ -28,6 +28,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServer from "effect/http/HttpServer";
 import * as HttpApi from "effect/http-api/HttpApi";
@@ -156,10 +157,23 @@ const sourceControlRegistryLayer = Layer.effect(
   Layer.provide(serverConfigLayer),
   Layer.provide(nodeLayer),
 );
+// These tests never start a voice chat: no Keychain lookup and no request may leave the process.
 const voiceChatLayer = VoiceChat.layer.pipe(
-  Layer.provide(VoiceChat.keychainLayer),
+  Layer.provide(
+    Layer.succeed(
+      VoiceChat.VoiceChatKeychain,
+      VoiceChat.VoiceChatKeychain.of({
+        lookup: (choice) => Effect.die(`unexpected Keychain lookup (${choice ?? "default"})`),
+      }),
+    ),
+  ),
   Layer.provide(SecretResolver.layer({ drivers: [], secretProviders: Effect.succeed({}) })),
-  Layer.provide(FetchHttpClient.layer),
+  Layer.provide(
+    Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request) => Effect.die(`unexpected request to ${request.url}`)),
+    ),
+  ),
   Layer.provide(serverSettingsLayer),
   Layer.provide(nodeLayer),
 );
