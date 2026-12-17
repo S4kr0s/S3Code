@@ -67,8 +67,8 @@ const run = <A, E>(
           Layer.succeed(
             SecretResolver.SecretResolver,
             SecretResolver.SecretResolver.of({
-              read: () => Effect.succeed([]),
-              label: () => Effect.succeed("none"),
+              read: (references) => Effect.succeed(references.map(() => undefined)),
+              label: (provider) => Effect.succeed(provider),
               invalidate: () => Effect.void,
             }),
           ),

@@ -848,6 +848,8 @@ const makeS3SourceUpdater = Effect.fn("S3SourceUpdater.make")(function* (
       checkForUpdates(),
     ),
     downloadUpdate: downloadUpdate(),
+    // The staged bundle is swapped in by quitAndInstall's detached swapper; nothing to stage first.
+    prepareInstall: Effect.void,
     quitAndInstall,
     on: Effect.fn("S3SourceUpdater.on")(function (eventName, listener) {
       const untyped = listener as unknown as (...args: Array<unknown>) => void;

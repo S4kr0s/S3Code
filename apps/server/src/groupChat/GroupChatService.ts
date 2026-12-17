@@ -252,9 +252,10 @@ const make = Effect.gen(function* () {
   const random = yield* SecureRandom.SecureRandom;
   const scope = yield* Effect.scope;
   // The intake claims each uploaded file into the backing thread, so every participant gets a copy.
+  const sendToThread = yield* ThreadMessageIntake.makeAttachmentSender;
   const intakeContext = yield* Effect.context<
     | Effect.Services<ReturnType<typeof ThreadMessageIntake.launchThread>>
-    | Effect.Services<ReturnType<typeof ThreadMessageIntake.sendToThread>>
+    | Effect.Services<ReturnType<typeof sendToThread>>
   >();
   const instanceNonce = (yield* random.uuidV4()).slice(0, 8);
   let idCounter = 0;
@@ -654,7 +655,8 @@ const make = Effect.gen(function* () {
         }
 
         yield* syncBackingThreadModes(participant.backingThreadId, latestRoom);
-        const sent = yield* ThreadMessageIntake.sendToThread({
+        const sent = yield* sendToThread({
+          retryable: false,
           projectId: latestRoom.projectId,
           commandId,
           threadId: participant.backingThreadId,
