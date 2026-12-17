@@ -28,7 +28,6 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
-import * as HttpClient from "effect/http/HttpClient";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServer from "effect/http/HttpServer";
 import * as HttpApi from "effect/http-api/HttpApi";
@@ -42,6 +41,7 @@ import * as CloudSpeech from "./CloudSpeech.ts";
 import * as LocalSpeechSynthesis from "./LocalSpeechSynthesis.ts";
 import * as SpeechSynthesisStreams from "./synthesisStreams.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as VoiceChatTestkit from "../voiceChat/VoiceChat.testkit.ts";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
@@ -51,8 +51,6 @@ import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import { speechHttpApiLayer } from "./http.ts";
 import * as MathSpeech from "./MathSpeech.ts";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import * as VoiceChat from "../voiceChat/VoiceChat.ts";
 import * as OpenRouterSignIn from "./OpenRouterSignIn.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 
@@ -157,29 +155,9 @@ const sourceControlRegistryLayer = Layer.effect(
   Layer.provide(serverConfigLayer),
   Layer.provide(nodeLayer),
 );
-// These tests never start a voice chat: no Keychain lookup and no request may leave the process.
-const voiceChatLayer = VoiceChat.layer.pipe(
-  Layer.provide(
-    Layer.succeed(
-      VoiceChat.VoiceChatKeychain,
-      VoiceChat.VoiceChatKeychain.of({
-        lookup: (choice) => Effect.die(`unexpected Keychain lookup (${choice ?? "default"})`),
-      }),
-    ),
-  ),
-  Layer.provide(SecretResolver.layer({ drivers: [], secretProviders: Effect.succeed({}) })),
-  Layer.provide(
-    Layer.succeed(
-      HttpClient.HttpClient,
-      HttpClient.make((request) => Effect.die(`unexpected request to ${request.url}`)),
-    ),
-  ),
-  Layer.provide(serverSettingsLayer),
-  Layer.provide(nodeLayer),
-);
 const baseDependencies = Layer.mergeAll(
   ProviderRegistry.layerEmpty,
-  voiceChatLayer,
+  VoiceChatTestkit.layerUnused.pipe(Layer.provide(serverSettingsLayer), Layer.provide(nodeLayer)),
   serverSettingsLayer,
   MathSpeech.layer,
   ServerEnvironment.layer.pipe(

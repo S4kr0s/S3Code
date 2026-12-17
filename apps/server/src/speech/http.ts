@@ -29,6 +29,7 @@ import {
   failEnvironmentInvalidRequest,
   requireEnvironmentScope,
 } from "../auth/http.ts";
+import * as VoiceChat from "../voiceChat/VoiceChat.ts";
 import * as SpeechPostProcessing from "./postProcessing.ts";
 import * as CloudSpeech from "./CloudSpeech.ts";
 import * as OpenRouterSignIn from "./OpenRouterSignIn.ts";
@@ -37,7 +38,6 @@ import * as LocalSpeechSynthesis from "./LocalSpeechSynthesis.ts";
 import * as SpeechService from "./SpeechService.ts";
 import * as MathSpeech from "./MathSpeech.ts";
 import * as SpeechSynthesisStreams from "./synthesisStreams.ts";
-import * as VoiceChat from "../voiceChat/VoiceChat.ts";
 
 const parseAudio = Option.liftThrowable(decodeSpeechPcmRequestRaw);
 const isTextGenerationError = Schema.is(TextGenerationError);
@@ -139,7 +139,6 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
   Effect.fnUntraced(function* (handlers) {
     const speech = yield* SpeechService.SpeechService;
     const cloud = yield* CloudSpeech.CloudSpeech;
-    const voiceChat = yield* VoiceChat.VoiceChat;
     const openRouter = yield* OpenRouterSignIn.OpenRouterSignIn;
     const environment = yield* ServerEnvironment.ServerEnvironment;
     const local = yield* LocalSpeechSynthesis.LocalSpeechSynthesis;
@@ -151,6 +150,7 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
     });
     const synthesisStreams = yield* SpeechSynthesisStreams.SpeechSynthesisStreams;
     const mathSpeech = yield* MathSpeech.MathSpeech;
+    const voiceChat = yield* VoiceChat.VoiceChat;
     const mapInstallError = <A, R>(
       effect: Effect.Effect<A, LocalSpeechSynthesis.LocalSynthesisInstallError, R>,
     ) =>
@@ -281,14 +281,6 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           // The request names a path on this machine and the result reveals what is there.
           yield* requireEnvironmentScope(AuthFilesystemReadScope);
           return yield* local.link(args.payload.path).pipe(mapInstallError);
-        }),
-      )
-      .handle(
-        "startVoiceChat",
-        Effect.fn("environment.voice.startVoiceChat")(function* (args) {
-          // The call can send tasks to agents, so it needs what sending a message needs.
-          yield* guard(args.endpoint.identifier);
-          return yield* voiceChat.startSession(args.payload);
         }),
       )
       .handle(
@@ -502,6 +494,14 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
             .transcribe(decoded.value.audio, decoded.value.options, decoded.value.encoding)
             .pipe(mapSpeechError);
           return { text };
+        }),
+      )
+      .handle(
+        "startVoiceChat",
+        Effect.fn("environment.voice.startVoiceChat")(function* (args) {
+          // The call can send tasks to agents, so it needs what sending a message needs.
+          yield* guard(args.endpoint.identifier);
+          return yield* voiceChat.startSession(args.payload);
         }),
       )
       .handle(

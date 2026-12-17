@@ -7,9 +7,7 @@ import * as AssetSigner from "./assets/AssetSigner.ts";
 import * as WorkspacePreviewRevisions from "./assets/WorkspacePreviewRevisions.ts";
 import * as DatabaseStorage from "./persistence/DatabaseStorage.ts";
 import * as StorageCleanup from "./storageCleanup.ts";
-import * as S3Update from "./s3update/S3Update.ts";
-import * as GroupChatService from "./groupChat/GroupChatService.ts";
-import * as GroupChatStore from "./groupChat/GroupChatStore.ts";
+import * as S3ServerLayers from "./s3/serverLayers.ts";
 import * as PullRequestSyncReactor from "./orchestration-v2/PullRequestSyncReactor.ts";
 import * as PullRequestWatchReactor from "./orchestration-v2/PullRequestWatchReactor.ts";
 import * as DelegatedTaskQuestionReactor from "./orchestration-v2/DelegatedTaskQuestionReactor.ts";
@@ -71,7 +69,6 @@ import * as MathSpeech from "./speech/MathSpeech.ts";
 import * as SpeechAligner from "./speech/SpeechAligner.ts";
 import * as SpeechService from "./speech/SpeechService.ts";
 import * as CloudSpeech from "./speech/CloudSpeech.ts";
-import * as VoiceChat from "./voiceChat/VoiceChat.ts";
 import { speechHttpApiLayer } from "./speech/http.ts";
 import * as OpenRouterSignIn from "./speech/OpenRouterSignIn.ts";
 import { speechStreamRouteLayer } from "./speech/stream.ts";
@@ -796,10 +793,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   layerThreadSettlementWorker,
   layerIdleCompactionWorker,
   StorageCleanup.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
-  S3Update.layer,
-  GroupChatService.layer.pipe(
-    Layer.provide(Layer.mergeAll(GroupChatStore.layer, RuntimeLayer.layerEventSink)),
-  ),
+  S3ServerLayers.layerRuntime,
   DatabaseStorage.layer.pipe(
     Layer.provide(ProjectionMaintenance.layer),
     Layer.provide(layerServerRestart),
@@ -1099,12 +1093,7 @@ const layerMakeRoutes = Layer.mergeAll(
       Layer.provideMerge(CloudSpeech.layer.pipe(Layer.provide(SecretResolver.layer))),
     ),
   ),
-  Layer.provide(
-    VoiceChat.layer.pipe(
-      Layer.provide(VoiceChat.keychainLayer),
-      Layer.provide(SecretResolver.layer),
-    ),
-  ),
+  Layer.provide(S3ServerLayers.layerVoiceChat),
   Layer.provide(layerServerSettings),
   Layer.provide(PreviewAutomationBroker.layer),
   Layer.provide(ServerSelfUpdate.layer.pipe(Layer.provide(layerDesktopAppUpdate))),

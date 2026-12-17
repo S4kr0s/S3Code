@@ -264,13 +264,13 @@ import {
   useSidebarOutlines,
 } from "./sidebar/SidebarThreadGroup";
 import { SidebarChromeFooter, SidebarChromeHeader } from "./sidebar/SidebarChrome";
+import { SidebarGroupChatList } from "../groupChat/SidebarGroupChatList";
+import { useCreateGroupChat } from "../groupChat/useCreateGroupChat";
+import { useEnvironmentProviders } from "../state/environments";
 import { isSidebarUtilityPage } from "./sidebar/mainAppLocation";
 import { onNavigationBlocked } from "../lib/navigationBlockers";
 import { restoreFocusOnThreadReenter } from "../lib/terminalFocus";
 import { SidebarThreadHeader } from "./sidebar/SidebarThreadHeader";
-import { SidebarGroupChatList } from "../groupChat/SidebarGroupChatList";
-import { useCreateGroupChat } from "../groupChat/useCreateGroupChat";
-import { useEnvironmentProviders } from "../state/environments";
 import { SidebarProjectScopeMenu } from "./sidebar/SidebarProjectScopeMenu";
 import {
   composerDraftHasUserContent,

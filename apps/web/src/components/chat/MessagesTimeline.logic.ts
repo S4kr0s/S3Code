@@ -596,6 +596,13 @@ function timelineEntryHistoryOrdinal(entry: TimelineEntry | undefined): number |
 
 type MessagesTimelineRowContent =
   | {
+      kind: "voice-turn";
+      id: string;
+      createdAt: string;
+      speaker: "user" | "assistant";
+      text: string;
+    }
+  | {
       kind: "worktree-setup";
       id: string;
       createdAt: string | null;
@@ -750,13 +757,6 @@ type MessagesTimelineRowContent =
       kind: "sent-message";
       id: string;
       createdAt: string;
-      text: string;
-    }
-  | {
-      kind: "voice-turn";
-      id: string;
-      createdAt: string;
-      speaker: "user" | "assistant";
       text: string;
     }
   | {
@@ -947,6 +947,7 @@ function deriveSupersededAttemptFolds(
   for (const entry of timelineEntries) {
     if (
       entry.attempt?.status !== "superseded" ||
+      entry.kind === "voice-turn" ||
       retainedAttemptIds.has(entry.attempt.id) ||
       unfoldedRunIds.has(entry.attempt.runId) ||
       (entry.kind === "message" && entry.message.role === "user") ||
@@ -955,7 +956,6 @@ function deriveSupersededAttemptFolds(
       entry.kind === "home-widget" ||
       entry.kind === "mcp-app" ||
       entry.kind === "sent-message" ||
-      entry.kind === "voice-turn" ||
       timelineEntryIsPersistentResourceCard(entry) ||
       liveSubagentEntryIds.has(entry.id) ||
       (entry.kind === "work" && entry.entry.itemType === "system_notice")
@@ -2688,6 +2688,17 @@ export function deriveMessagesTimelineRows(
       continue;
     }
 
+    if (timelineEntry.kind === "voice-turn") {
+      nextRows.push({
+        kind: "voice-turn",
+        id: timelineEntry.id,
+        createdAt: timelineEntry.createdAt,
+        speaker: timelineEntry.speaker,
+        text: timelineEntry.text,
+      });
+      continue;
+    }
+
     if (timelineEntry.kind === "proposed-plan") {
       nextRows.push({
         kind: "proposed-plan",
@@ -2706,17 +2717,6 @@ export function deriveMessagesTimelineRows(
         historyEndOrdinal: timelineEntry.historyOrdinal,
         createdAt: timelineEntry.createdAt,
         htmlRender: timelineEntry.htmlRender,
-      });
-      continue;
-    }
-
-    if (timelineEntry.kind === "voice-turn") {
-      nextRows.push({
-        kind: "voice-turn",
-        id: timelineEntry.id,
-        createdAt: timelineEntry.createdAt,
-        speaker: timelineEntry.speaker,
-        text: timelineEntry.text,
       });
       continue;
     }
@@ -3312,6 +3312,11 @@ function isRowUnchanged(a: MessagesTimelineRow, b: MessagesTimelineRow): boolean
   if (a.kind !== b.kind || a.id !== b.id || a.continuesWorkLog !== b.continuesWorkLog) return false;
 
   switch (a.kind) {
+    case "voice-turn": {
+      const bv = b as typeof a;
+      return a.createdAt === bv.createdAt && a.speaker === bv.speaker && a.text === bv.text;
+    }
+
     case "working":
       return (
         a.createdAt === (b as typeof a).createdAt &&
@@ -3394,11 +3399,6 @@ function isRowUnchanged(a: MessagesTimelineRow, b: MessagesTimelineRow): boolean
     case "sent-message": {
       const bs = b as typeof a;
       return a.createdAt === bs.createdAt && a.text === bs.text;
-    }
-
-    case "voice-turn": {
-      const bv = b as typeof a;
-      return a.createdAt === bv.createdAt && a.speaker === bv.speaker && a.text === bv.text;
     }
 
     case "home-widget": {

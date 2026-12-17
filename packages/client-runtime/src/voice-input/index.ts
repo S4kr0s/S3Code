@@ -13,6 +13,7 @@ export {
   type VoiceRecordingHandler,
   type VoiceRecorderStatus,
 } from "./controller.ts";
+export { startVoiceChatSession } from "./voiceChat.ts";
 export {
   cancelEnvironmentSpeechModelDownload,
   downloadEnvironmentSpeechModel,
@@ -61,5 +62,4 @@ export {
   prepareSpeechSynthesis,
   removeSpeechSynthesisModel,
   startSpeechSynthesis,
-  startVoiceChatSession,
 } from "./environment.ts";

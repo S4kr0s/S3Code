@@ -11,7 +11,6 @@ import {
   CloudSpeechError,
   EnvironmentRequestInvalidError,
   OpenRouterSignInError,
-  VoiceChatError,
   SPEECH_STREAM_PATH,
   SPEECH_SYNTHESIS_AUDIO_PATH,
   SpeechSynthesisError,
@@ -25,7 +24,6 @@ import type {
   SpeechModelUnloadTimeout,
   SpeechTranscriptionOptions,
   SpeechPostProcessingOptions,
-  VoiceChatSessionRequest,
 } from "@t3tools/contracts";
 
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
@@ -43,7 +41,6 @@ const isEnvironmentRequestInvalidError = Schema.is(EnvironmentRequestInvalidErro
 const isCloudSpeechError = Schema.is(CloudSpeechError);
 const isSpeechSynthesisError = Schema.is(SpeechSynthesisError);
 const isOpenRouterSignInError = Schema.is(OpenRouterSignInError);
-const isVoiceChatError = Schema.is(VoiceChatError);
 type EnvironmentApiClient<G extends "voice" | "auth"> = Effect.Success<
   ReturnType<typeof makeEnvironmentHttpApiGroupClient<G>>
 >;
@@ -102,26 +99,6 @@ const readCloudSpeechKeys = (prepared: PreparedConnection, warm?: CloudSpeechPro
 };
 
 export const getCloudSpeechKeys = (prepared: PreparedConnection) => readCloudSpeechKeys(prepared);
-
-/** Exchanges a WebRTC offer for OpenAI's answer through this environment, which holds the key. */
-export const startVoiceChatSession = (
-  prepared: PreparedConnection,
-  payload: VoiceChatSessionRequest,
-) =>
-  request({
-    group: "voice",
-    prepared,
-    method: "POST",
-    timeoutMs: 45_000,
-    path: (urls) => urls.startVoiceChat(),
-    run: ({ client, headers }) => client.startVoiceChat({ headers, payload }),
-  }).pipe(
-    Effect.mapError((error) =>
-      error._tag === "RemoteEnvironmentAuthFetchError" && isVoiceChatError(error.cause)
-        ? error.cause
-        : error,
-    ),
-  );
 
 export const getCloudSpeechModels = (prepared: PreparedConnection) =>
   request({

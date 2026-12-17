@@ -191,11 +191,6 @@ import {
   type VoiceInputPersistentDraft,
 } from "../../speech/useEnvironmentSpeechInput";
 import {
-  ComposerVoiceChatPanelHost,
-  ComposerVoiceChatSlot,
-  useVoiceChatActive,
-} from "./ComposerVoiceChat";
-import {
   ComposerDictationLevelPill,
   ComposerSpeechControls,
   ComposerSpeechNotice,
@@ -220,6 +215,11 @@ import {
   type ComposerPromptEditorHandle,
   ComposerPromptEditorTiptap as ComposerPromptEditor,
 } from "../ComposerPromptEditorTiptap";
+import {
+  ComposerVoiceChatPanelHost,
+  ComposerVoiceChatSlot,
+  useVoiceChatActive,
+} from "./ComposerVoiceChat";
 import {
   ComposerContextActionsContext,
   composerContextRecordsFromDraft,
@@ -4672,13 +4672,13 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       data-chat-composer-form="true"
       {...threadContextDropTargetProps()}
     >
-      <ComposerVoiceChatPanelHost keybindings={keybindings} />
       {dictationPill === null || composerSuggestionsVisible ? null : dictationPillHost ? (
         createPortal(dictationPill, dictationPillHost)
       ) : (
         // Zero height, so the composer and its banners keep their place under the floating meter.
         <div className="relative">{dictationPill}</div>
       )}
+      <ComposerVoiceChatPanelHost keybindings={keybindings} />
       <ComposerBanner.Dock>
         <ComposerBanner.Column>
           <ComposerBannerStack items={shelfItems} />
