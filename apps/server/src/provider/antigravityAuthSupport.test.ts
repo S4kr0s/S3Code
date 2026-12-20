@@ -517,6 +517,38 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
       }),
   );
 
+  it.effect.skipIf(!symlinksSupported)(
+    "links the user's global hooks so their tool guards also run in Antigravity threads",
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const temporaryDirectory = yield* fs.makeTempDirectoryScoped();
+        const userHome = path.join(temporaryDirectory, "home");
+        const profileDirectory = path.join(temporaryDirectory, "profile");
+        const userHooks = path.join(userHome, ".gemini", "config", "hooks.json");
+        const profileHooks = path.join(profileDirectory, "config", "hooks.json");
+        yield* fs.makeDirectory(path.dirname(userHooks), { recursive: true });
+        yield* fs.writeFileString(
+          userHooks,
+          JSON.stringify({
+            guard: {
+              PreToolUse: [
+                { matcher: "run_command", hooks: [{ type: "command", command: "guard" }] },
+              ],
+            },
+          }),
+        );
+
+        yield* prepareAntigravityProfile({ profileDirectory, userHome });
+        expect(yield* fs.readLink(profileHooks)).toBe(userHooks);
+
+        yield* fs.remove(userHooks);
+        yield* prepareAntigravityProfile({ profileDirectory, userHome });
+        expect(yield* fs.exists(profileHooks)).toBe(false);
+      }),
+  );
+
   it.effect("copies the user's global rule files on Windows and keeps the profile's own", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
