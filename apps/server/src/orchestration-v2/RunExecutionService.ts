@@ -1,4 +1,5 @@
 import { makeAssistantStreamingFilter } from "./assistantStreaming.ts";
+import { makeToolSnapshotHold } from "../s3/toolSnapshotHold.ts";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import {
   isDelegatedAppThread,
@@ -1433,6 +1434,20 @@ export const layer: Layer.Layer<
         let rootTurnOwnershipChecked = false;
         const usage = makeTurnUsageCheckpoints();
         const assistantStreaming = makeAssistantStreamingFilter(responseStreamingMode);
+        const toolHold = makeToolSnapshotHold();
+        // Only the root thread's own unviewed tools; an inherited item's completion revokes its route.
+        const canHoldToolSnapshot = Effect.fnUntraced(function* (
+          event: ProviderAdapter.ProviderAdapterEvent,
+        ) {
+          if (viewers.isViewed(input.run.threadId) || (yield* Ref.get(rootTerminalSeen)))
+            return false;
+          if (event.type === "node.updated") return event.node.threadId === input.run.threadId;
+          if (event.type !== "turn_item.updated") return true;
+          return (
+            event.turnItem.threadId === input.run.threadId &&
+            !inheritedBackgroundTurnItemsById.has(event.turnItem.id)
+          );
+        });
         // Set when ingestion ends or finalization settles the run's open items, which a later
         // streaming snapshot must not reopen.
         let idleFlushClosed = false;
@@ -2088,7 +2103,11 @@ export const layer: Layer.Layer<
             }
           | undefined;
         const scheduleIdleFlush = Effect.suspend(() => {
-          const at = Math.min(assistantStreaming.nextIdleFlushAt() ?? Infinity, usage.dueAt());
+          const at = Math.min(
+            assistantStreaming.nextIdleFlushAt() ?? Infinity,
+            toolHold.nextDueAt() ?? Infinity,
+            usage.dueAt(),
+          );
           const watchesUsage = usage.dueAt() !== Infinity;
           if (
             idleFlushClosed ||
@@ -2125,6 +2144,17 @@ export const layer: Layer.Layer<
           idleFlushWake = undefined;
           return wake === undefined ? Effect.void : Fiber.interrupt(wake.fiber);
         });
+        const writeHeldToolSnapshots = Effect.fnUntraced(function* (
+          events: ReadonlyArray<ProviderAdapter.ProviderAdapterEvent>,
+        ) {
+          // Settling the root run closed its tool calls; a held start must not reopen one.
+          if (events.length === 0 || (yield* Ref.get(rootRunFinalized))) return;
+          for (const event of events) {
+            if (!routeProviderEvent(event, routeIdentity, yield* Ref.get(eventRouting))[0])
+              continue;
+            yield* ingestDelivered(event, event);
+          }
+        });
         // Per-tick ingestion avoids adding a span for every idle wake.
         const flushIdleSnapshots = Effect.fnUntraced(function* (wokeAt: number | "view") {
           // A tick means its timer slept until `wokeAt`, but the wall clock can still read up
@@ -2142,6 +2172,7 @@ export const layer: Layer.Layer<
               ? usage.finish()
               : usage.takeDue(now);
           if (pending) yield* flushUsage(pending);
+          yield* writeHeldToolSnapshots(toolHold.takeDue(now));
           const rootSettled = yield* Ref.get(rootRunFinalized);
           for (const event of assistantStreaming.takeIdleFlushes(now)) {
             // Settling the root run closed its messages; only children may still stream.
@@ -2188,7 +2219,9 @@ export const layer: Layer.Layer<
             if (hold) return yield* scheduleIdleFlush;
           }
           let storedEventCount = 0;
-          const deliveredEvent = assistantStreaming.filter(event, now);
+          const tool = toolHold.offer(event, now, yield* canHoldToolSnapshot(event));
+          yield* writeHeldToolSnapshots(tool.flush);
+          const deliveredEvent = tool.held ? null : assistantStreaming.filter(event, now);
           const startedRootTurn =
             event.type === "provider_turn.updated" &&
             event.providerTurn.runAttemptId === input.attempt.id &&
@@ -2314,6 +2347,7 @@ export const layer: Layer.Layer<
               event: ProviderAdapter.ProviderAdapterEvent | { readonly type: "idle_flush" },
             ) {
               if (event.type === "idle_flush" || (yield* Ref.get(rootTerminalSeen))) return false;
+              if (toolHold.affects(event, yield* canHoldToolSnapshot(event))) return false;
               // Tool lifecycles commit as worker mutations. Waiting on the stream's
               // earlier items here also keeps starts and completions in order.
               if (event.type === "node.updated" && event.node.kind === "tool_call") return false;
